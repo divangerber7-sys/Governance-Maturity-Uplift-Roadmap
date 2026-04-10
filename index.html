@@ -1,0 +1,867 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wr{font-family:var(--font-sans,sans-serif);color:var(--color-text-primary)}
+.mono{font-family:'DM Mono',ui-monospace,monospace}
+
+/* HEADER */
+.rh{background:#1a1a2e;border-radius:11px;padding:18px 22px;margin-bottom:14px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rh-left{}
+.rh-tag{font-size:10px;color:#7eb8f7;font-family:'DM Mono',ui-monospace,monospace;letter-spacing:.5px;margin-bottom:5px}
+.rh-title{font-size:16px;font-weight:500;color:#fff;margin-bottom:3px}
+.rh-sub{font-size:11px;color:rgba(255,255,255,.38);font-family:'DM Mono',ui-monospace,monospace}
+.rh-kpis{display:flex;gap:18px;flex-wrap:wrap}
+.rk{text-align:center}
+.rk-v{font-size:18px;font-weight:700;font-family:'DM Mono',ui-monospace,monospace;line-height:1;color:#fff}
+.rk-l{font-size:9px;color:rgba(255,255,255,.35);margin-top:2px;font-family:'DM Mono',ui-monospace,monospace}
+
+/* BEFORE/AFTER BANNER */
+.ba-strip{display:grid;grid-template-columns:1fr auto 1fr;gap:0;margin-bottom:14px;background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:10px;overflow:hidden}
+.ba-side{padding:14px 18px}
+.ba-label{font-size:9px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;font-family:'DM Mono',ui-monospace,monospace;margin-bottom:8px}
+.ba-mat-row{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.ba-segs{display:flex;gap:2px}
+.ba-seg{width:14px;height:10px;border-radius:2px}
+.ba-score{font-size:12px;font-weight:700;font-family:'DM Mono',ui-monospace,monospace}
+.ba-name{font-size:11px;color:var(--color-text-secondary)}
+.ba-arrow{display:flex;align-items:center;justify-content:center;padding:0 12px;background:var(--color-background-secondary);border-left:.5px solid var(--color-border-tertiary);border-right:.5px solid var(--color-border-tertiary)}
+.ba-arrow-inner{font-size:20px;color:var(--color-text-tertiary)}
+
+/* SECTION LABEL */
+.sl{font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--color-text-tertiary);font-family:'DM Mono',ui-monospace,monospace;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sl::after{content:'';flex:1;height:.5px;background:var(--color-border-tertiary)}
+
+/* PHASE HEADER */
+.ph-wrap{margin-bottom:16px}
+.ph-hd{border-radius:8px;padding:12px 16px;display:flex;align-items:center;gap:12px;margin-bottom:0;border:.5px solid transparent}
+.ph-badge{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:'DM Mono',ui-monospace,monospace;flex-shrink:0}
+.ph-title{font-size:13px;font-weight:500;flex:1}
+.ph-meta{font-size:11px;font-family:'DM Mono',ui-monospace,monospace}
+.ph-stats{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.ph-stat{font-size:10px;font-family:'DM Mono',ui-monospace,monospace;padding:2px 7px;border-radius:4px}
+
+/* CONTROL CARD */
+.ctrl-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.cc{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:8px;overflow:hidden}
+.cc-hd{display:flex;align-items:center;gap:10px;padding:10px 13px;cursor:pointer;transition:background .12s}
+.cc-hd:hover{background:var(--color-background-secondary)}
+.cc.open .cc-hd{background:var(--color-background-secondary)}
+.cc-rank{font-size:10px;font-weight:700;font-family:'DM Mono',ui-monospace,monospace;color:var(--color-text-tertiary);min-width:18px}
+.cc-id{font-size:10px;font-weight:600;font-family:'DM Mono',ui-monospace,monospace;color:var(--color-text-tertiary);min-width:74px}
+.cc-name{font-size:12px;font-weight:500;flex:1;color:var(--color-text-primary)}
+.cc-from-to{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.mat-pill-sm{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;font-family:'DM Mono',ui-monospace,monospace}
+.cc-arrow-icon{font-size:11px;color:var(--color-text-tertiary);flex-shrink:0;margin-left:4px;transition:transform .15s}
+.cc.open .cc-arrow-icon{transform:rotate(90deg)}
+.cc-risk{font-size:11px;font-weight:700;font-family:'DM Mono',ui-monospace,monospace;min-width:28px;text-align:right}
+.cc-effort{padding:2px 6px;border-radius:3px;font-size:9px;font-weight:600;font-family:'DM Mono',ui-monospace,monospace;flex-shrink:0}
+
+.cc-body{border-top:.5px solid var(--color-border-tertiary);padding:12px 14px;display:none}
+.cc.open .cc-body{display:block}
+
+.cc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.cc-card{background:var(--color-background-secondary);border-radius:6px;padding:9px 11px}
+.cc-card-lbl{font-size:9px;color:var(--color-text-tertiary);font-family:'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.cc-card-val{font-size:11px;color:var(--color-text-primary);line-height:1.45}
+
+.steps-title{font-size:11px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.step-list{display:flex;flex-direction:column;gap:5px}
+.step-item{display:flex;gap:7px;align-items:flex-start}
+.step-num{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;font-family:'DM Mono',ui-monospace,monospace;flex-shrink:0;margin-top:1px}
+.step-text{font-size:11px;color:var(--color-text-secondary);line-height:1.45;flex:1}
+
+.cc-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:.5px solid var(--color-border-tertiary);align-items:center}
+.chip{display:inline-block;padding:2px 5px;border-radius:3px;font-size:9px;font-weight:600;font-family:'DM Mono',ui-monospace,monospace}
+.ch-r{background:rgba(239,68,68,.12);color:#A32D2D}
+.ch-o{background:rgba(249,115,22,.12);color:#854F0B}
+.ch-y{background:rgba(234,179,8,.12);color:#633806}
+.ch-b{background:rgba(55,138,221,.12);color:#0C447C}
+.ch-g{background:rgba(34,197,94,.12);color:#27500A}
+.ch-p{background:rgba(127,119,221,.12);color:#3C3489}
+.ch-gr{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.cc-chips-spacer{flex:1}
+.sbtn{display:inline-flex;align-items:center;gap:3px;padding:4px 8px;border-radius:5px;font-size:10px;font-family:'DM Mono',ui-monospace,monospace;border:.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary);cursor:pointer;transition:background .12s}
+.sbtn:hover{background:var(--color-background-secondary)}
+
+/* INVESTMENT TABLE */
+.inv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.inv-cell{background:var(--color-background-secondary);border-radius:7px;padding:10px 12px;text-align:center}
+.inv-v{font-size:18px;font-weight:700;font-family:'DM Mono',ui-monospace,monospace;line-height:1}
+.inv-l{font-size:10px;color:var(--color-text-tertiary);margin-top:3px;font-family:'DM Mono',ui-monospace,monospace}
+
+/* DOMAIN COVERAGE */
+.dom-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:.5px solid var(--color-border-tertiary)}
+.dom-row:last-child{border-bottom:none}
+.dom-name{font-size:11px;flex:1;color:var(--color-text-primary)}
+.dom-from{display:flex;gap:2px}
+.dom-seg{width:11px;height:11px;border-radius:2px}
+.dom-arrow{font-size:10px;color:var(--color-text-tertiary);margin:0 4px}
+.dom-to{display:flex;gap:2px}
+.dom-delta{font-size:11px;font-weight:600;font-family:'DM Mono',ui-monospace,monospace;min-width:38px;text-align:right}
+
+/* GLOBAL FOOTER */
+.footer-btns{display:flex;gap:6px;flex-wrap:wrap;padding-top:10px;border-top:.5px solid var(--color-border-tertiary);margin-top:6px}
+
+/* FRAMEWORK MAPPING */
+.fw-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;padding-top:6px;border-top:.5px solid var(--color-border-tertiary)}
+.fw-label{font-size:9px;color:var(--color-text-tertiary);font-family:'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.4px;flex-shrink:0}
+.fw-pill{display:inline-flex;align-items:center;padding:2px 6px;border-radius:3px;font-size:9px;font-weight:600;font-family:'DM Mono',ui-monospace,monospace}
+.fw-soc2{background:rgba(55,138,221,.12);color:#0C447C}
+.fw-iso{background:rgba(127,119,221,.12);color:#3C3489}
+.fw-nist{background:rgba(34,197,94,.12);color:#27500A}
+.fw-pci{background:rgba(249,115,22,.12);color:#854F0B}
+.fw-gdpr{background:rgba(234,179,8,.12);color:#633806}
+.fw-hipaa{background:rgba(239,68,68,.12);color:#A32D2D}
+
+/* RISK REDUCTION */
+.rr-bar-wrap{margin-top:6px;padding-top:6px;border-top:.5px solid var(--color-border-tertiary)}
+.rr-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.rr-label{font-size:9px;color:var(--color-text-tertiary);font-family:'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.4px}
+.rr-pct{font-size:11px;font-weight:700;font-family:'DM Mono',ui-monospace,monospace}
+.rr-track{height:5px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden}
+.rr-fill{height:100%;border-radius:3px}
+.rr-note{font-size:9px;color:var(--color-text-tertiary);margin-top:3px;font-family:'DM Mono',ui-monospace,monospace}
+
+/* PROGRESS TRACKING */
+.pt-wrap{margin-top:8px;padding:9px 11px;background:var(--color-background-secondary);border-radius:6px}
+.pt-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.pt-title{font-size:9px;color:var(--color-text-tertiary);font-family:'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.4px}
+.pt-status{font-size:9px;font-weight:700;font-family:'DM Mono',ui-monospace,monospace;padding:1px 5px;border-radius:3px}
+.pt-status-ns{background:var(--color-background-secondary);color:var(--color-text-tertiary);border:.5px solid var(--color-border-tertiary)}
+.pt-status-ip{background:rgba(249,115,22,.12);color:#854F0B}
+.pt-status-done{background:rgba(34,197,94,.12);color:#27500A}
+.pt-steps{display:flex;gap:3px;margin-bottom:5px}
+.pt-step{flex:1;height:4px;border-radius:2px;background:var(--color-border-tertiary)}
+.pt-step.done{background:#4ade80}
+.pt-step.active{background:#fb923c}
+.pt-meta{font-size:9px;color:var(--color-text-tertiary);font-family:'DM Mono',ui-monospace,monospace;display:flex;justify-content:space-between}
+</style>
+
+<div class="wr">
+
+<!-- HEADER -->
+<div class="rh">
+  <div class="rh-left">
+    <div class="rh-tag">GovEx / Maturity Uplift Programme</div>
+    <div class="rh-title">L1 &amp; L2 Control Maturity Improvement Roadmap</div>
+    <div class="rh-sub">Objective: Achieve Level 3 (Defined) control maturity across all 14 governance controls by Q3 2026 &nbsp;·&nbsp; Owner: CISO &nbsp;·&nbsp; Issued: 04 Apr 2026</div>
+  </div>
+  <div class="rh-kpis">
+    <div class="rk"><div class="rk-v">14</div><div class="rk-l">Controls in scope</div></div>
+    <div class="rk"><div class="rk-v" style="color:#E24B4A">2</div><div class="rk-l">At L1 today</div></div>
+    <div class="rk"><div class="rk-v" style="color:#fb923c">12</div><div class="rk-l">At L2 today</div></div>
+    <div class="rk"><div class="rk-v" style="color:#facc15">14</div><div class="rk-l">Target L3 by Q3</div></div>
+    <div class="rk"><div class="rk-v" style="color:#4ade80">180d</div><div class="rk-l">Programme horizon</div></div>
+  </div>
+</div>
+
+<!-- INVESTMENT SUMMARY -->
+<div class="inv-grid">
+  <div class="inv-cell"><div class="inv-v" style="color:#f87171">2</div><div class="inv-l">L1 → L2 uplifts<br>(Sprint 0 — immediate)</div></div>
+  <div class="inv-cell"><div class="inv-v" style="color:#fb923c">6</div><div class="inv-l">Phase 1 completions<br>(0–60 days)</div></div>
+  <div class="inv-cell"><div class="inv-v" style="color:#facc15">5</div><div class="inv-l">Phase 2 completions<br>(61–120 days)</div></div>
+  <div class="inv-cell"><div class="inv-v" style="color:#7eb8f7">3</div><div class="inv-l">Phase 3 completions<br>(121–180 days)</div></div>
+</div>
+
+<!-- BEFORE / AFTER -->
+<div class="sl">maturity trajectory — current state vs target</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+  <div style="background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:8px;padding:12px 14px">
+    <div style="font-size:9px;font-weight:600;color:var(--color-text-tertiary);font-family:'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Today — average maturity: 1.7 across 14 controls</div>
+    <div style="display:flex;flex-direction:column;gap:5px">
+      <div style="display:flex;align-items:center;gap:6px"><div style="font-size:10px;min-width:24px;font-family:'DM Mono',ui-monospace,monospace;font-weight:700;color:#E24B4A">L1</div><div style="flex:1;height:6px;background:var(--color-background-secondary);border-radius:3px"><div style="height:6px;border-radius:3px;width:14%;background:#E24B4A"></div></div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;min-width:52px;text-align:right;color:#E24B4A">2 controls</div></div>
+      <div style="display:flex;align-items:center;gap:6px"><div style="font-size:10px;min-width:24px;font-family:'DM Mono',ui-monospace,monospace;font-weight:700;color:#fb923c">L2</div><div style="flex:1;height:6px;background:var(--color-background-secondary);border-radius:3px"><div style="height:6px;border-radius:3px;width:86%;background:#fb923c"></div></div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;min-width:52px;text-align:right;color:#fb923c">12 controls</div></div>
+      <div style="display:flex;align-items:center;gap:6px"><div style="font-size:10px;min-width:24px;font-family:'DM Mono',ui-monospace,monospace;font-weight:700;color:var(--color-text-tertiary)">L3</div><div style="flex:1;height:6px;background:var(--color-background-secondary);border-radius:3px"><div style="height:6px;border-radius:3px;width:0%;background:#facc15"></div></div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;min-width:52px;text-align:right;color:var(--color-text-tertiary)">0 controls</div></div>
+    </div>
+  </div>
+  <div style="background:var(--color-background-primary);border:.5px solid rgba(34,197,94,.3);border-radius:8px;padding:12px 14px">
+    <div style="font-size:9px;font-weight:600;color:#27500A;font-family:'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Q3 2026 target — average maturity: 3.0 across 14 controls</div>
+    <div style="display:flex;flex-direction:column;gap:5px">
+      <div style="display:flex;align-items:center;gap:6px"><div style="font-size:10px;min-width:24px;font-family:'DM Mono',ui-monospace,monospace;font-weight:700;color:var(--color-text-tertiary)">L1</div><div style="flex:1;height:6px;background:var(--color-background-secondary);border-radius:3px"><div style="height:6px;border-radius:3px;width:0%;background:#E24B4A"></div></div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;min-width:52px;text-align:right;color:var(--color-text-tertiary)">0 controls</div></div>
+      <div style="display:flex;align-items:center;gap:6px"><div style="font-size:10px;min-width:24px;font-family:'DM Mono',ui-monospace,monospace;font-weight:700;color:var(--color-text-tertiary)">L2</div><div style="flex:1;height:6px;background:var(--color-background-secondary);border-radius:3px"><div style="height:6px;border-radius:3px;width:0%;background:#fb923c"></div></div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;min-width:52px;text-align:right;color:var(--color-text-tertiary)">0 controls</div></div>
+      <div style="display:flex;align-items:center;gap:6px"><div style="font-size:10px;min-width:24px;font-family:'DM Mono',ui-monospace,monospace;font-weight:700;color:#facc15">L3</div><div style="flex:1;height:6px;background:var(--color-background-secondary);border-radius:3px"><div style="height:6px;border-radius:3px;width:100%;background:#facc15"></div></div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;min-width:52px;text-align:right;color:#facc15">14 controls</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DOMAIN DELTA -->
+<div class="sl">average maturity by domain — before &amp; after</div>
+<div style="background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:8px;padding:12px 14px;margin-bottom:14px">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0">
+    <div>
+      <div class="dom-row"><div class="dom-name">Identity &amp; Access</div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;color:#fb923c">1.5</div><div class="dom-arrow">→</div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;color:#facc15;font-weight:700">3.0</div><div class="dom-delta" style="color:#4ade80">+1.5</div></div>
+      <div class="dom-row"><div class="dom-name">Data Protection</div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;color:#fb923c">1.8</div><div class="dom-arrow">→</div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;color:#facc15;font-weight:700">3.0</div><div class="dom-delta" style="color:#4ade80">+1.2</div></div>
+      <div class="dom-row"><div class="dom-name">Incident Response</div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;color:#fb923c">2.0</div><div class="dom-arrow">→</div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;color:#facc15;font-weight:700">3.0</div><div class="dom-delta" style="color:#4ade80">+1.0</div></div>
+      <div class="dom-row" style="border-bottom:none"><div class="dom-name">Change Management</div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;color:#E24B4A">1.0</div><div class="dom-arrow">→</div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;color:#facc15;font-weight:700">3.0</div><div class="dom-delta" style="color:#4ade80">+2.0</div></div>
+    </div>
+    <div style="border-left:.5px solid var(--color-border-tertiary);padding-left:14px">
+      <div class="dom-row"><div class="dom-name">Network Security</div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;color:#fb923c">2.0</div><div class="dom-arrow">→</div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;color:#facc15;font-weight:700">3.0</div><div class="dom-delta" style="color:#4ade80">+1.0</div></div>
+      <div class="dom-row"><div class="dom-name">Third-party Security</div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;color:#fb923c">2.0</div><div class="dom-arrow">→</div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;color:#facc15;font-weight:700">3.0</div><div class="dom-delta" style="color:#4ade80">+1.0</div></div>
+      <div class="dom-row"><div class="dom-name">Vulnerability Mgmt</div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;color:#fb923c">2.0</div><div class="dom-arrow">→</div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;color:#facc15;font-weight:700">3.0</div><div class="dom-delta" style="color:#4ade80">+1.0</div></div>
+      <div class="dom-row" style="border-bottom:none"><div class="dom-name">Business Continuity</div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;color:#fb923c">2.0</div><div class="dom-arrow">→</div><div style="font-size:10px;font-family:'DM Mono',ui-monospace,monospace;color:#facc15;font-weight:700">3.0</div><div class="dom-delta" style="color:#4ade80">+1.0</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SPRINT 0 -->
+<div class="sl">sprint 0 — immediate (week 1, by 11 Apr) · L1 controls only</div>
+<div class="ph-wrap">
+  <div class="ph-hd" style="background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.25)">
+    <div class="ph-badge" style="background:rgba(239,68,68,.2);color:#A32D2D">S0</div>
+    <div class="ph-title" style="color:#A32D2D">Emergency L1 → L2 uplift — 2 controls, 7 days</div>
+    <div class="ph-stats">
+      <span class="ph-stat" style="background:rgba(239,68,68,.1);color:#A32D2D">2 controls</span>
+      <span class="ph-stat" style="background:rgba(239,68,68,.1);color:#A32D2D">~5 person-days</span>
+      <span class="ph-stat" style="background:rgba(239,68,68,.1);color:#A32D2D">Due 11 Apr</span>
+    </div>
+  </div>
+  <div class="ctrl-list">
+
+    <div class="cc" id="cc-s0-1">
+      <div class="cc-hd" onclick="tog('cc-s0-1')">
+        <div class="cc-rank">1</div>
+        <div class="cc-id">CTRL-0023</div>
+        <div class="cc-name">Asset inventory management (CMDB)</div>
+        <div class="cc-from-to">
+          <span class="mat-pill-sm" style="background:rgba(239,68,68,.12);color:#A32D2D"><span style="width:6px;height:6px;border-radius:50%;background:#E24B4A;display:inline-block"></span>L1</span>
+          <span style="font-size:11px;color:var(--color-text-tertiary)">→</span>
+          <span class="mat-pill-sm" style="background:rgba(249,115,22,.12);color:#854F0B"><span style="width:6px;height:6px;border-radius:50%;background:#fb923c;display:inline-block"></span>L2</span>
+        </div>
+        <div class="cc-risk" style="color:#f87171">16<span style="font-size:9px;color:var(--color-text-tertiary)">/25</span></div>
+        <span class="cc-effort" style="background:rgba(249,115,22,.1);color:#854F0B">Medium</span>
+        <span class="cc-arrow-icon">›</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-grid">
+          <div class="cc-card"><div class="cc-card-lbl">What L1 means here</div><div class="cc-card-val">ServiceNow CMDB offline since 28 Mar. 34 assets untagged. No automated discovery. Asset ownership undocumented.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">What L2 requires</div><div class="cc-card-val">Manual asset registry exists and is current. Assets have owners and classifications. Evidence available even if tooling is partial.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Owner / deadline</div><div class="cc-card-val">R. Singh · Restore ETA 07 Apr · Manual audit by 10 Apr</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Evidence required</div><div class="cc-card-val">Manual AWS Config export (CSV) · Tagged asset roster with Owner + Classification · Uploaded to evidence vault</div></div>
+        </div>
+        <div class="steps-title">Uplift steps: L1 → L2</div>
+        <div class="step-list">
+          <div class="step-item"><div class="step-num" style="background:rgba(239,68,68,.15);color:#A32D2D">1</div><div class="step-text">Run AWS Config resource inventory — export all EC2, RDS, S3, Lambda assets to CSV today</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(239,68,68,.15);color:#A32D2D">2</div><div class="step-text">For each of the 34 untagged assets: assign Owner tag (LDAP identity) and Classification tag (Public / Internal / Confidential / Restricted)</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(239,68,68,.15);color:#A32D2D">3</div><div class="step-text">Document CMDB outage timeline and interim manual process as written narrative</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(239,68,68,.15);color:#A32D2D">4</div><div class="step-text">Upload CSV + narrative to GovEx evidence vault — this qualifies as L2 evidence even without ServiceNow</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(239,68,68,.15);color:#A32D2D">5</div><div class="step-text">Once ServiceNow restores (07 Apr): sync manual inventory back in and validate CMDB auto-discovery rules</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(239,68,68,.15);color:#A32D2D">6</div><div class="step-text">L3 gate: document formal asset management policy and automate continuous discovery — target Q2</div></div>
+        </div>
+        <!-- Framework Mapping -->
+        <div class="fw-row"><span class="fw-label">Framework mapping:</span><span class="fw-pill fw-soc2">SOC2 CC6.1</span><span class="fw-pill fw-iso">ISO 27001 A.8.1</span><span class="fw-pill fw-nist">NIST CSF ID.AM</span></div>
+        <!-- Risk Reduction -->
+        <div class="rr-bar-wrap"><div class="rr-header"><span class="rr-label">Risk reduction impact</span><span class="rr-pct" style="color:#4ade80">64%</span></div><div class="rr-track"><div class="rr-fill" style="width:64%;background:#4ade80"></div></div><div class="rr-note">Closes unknown-asset exposure; eliminates shadow IT blind spot for audit evidence</div></div>
+        <!-- Progress Tracking -->
+        <div class="pt-wrap"><div class="pt-header"><span class="pt-title">Progress · CTRL-0023</span><span class="pt-status pt-status-ip">In Progress</span></div><div class="pt-steps"><div class="pt-step done"></div><div class="pt-step done"></div><div class="pt-step active"></div><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div></div><div class="pt-meta"><span>Owner: R. Singh</span><span>Due: 11 Apr 2026</span></div></div>
+        <div class="cc-chips">
+          <span class="chip ch-r">L1 → L2 this week</span><span class="chip ch-o">L2 → L3 in Phase 1</span><span class="chip ch-b">Owner: R. Singh</span><span class="chip ch-gr">SOC2 · ISO · NIST</span>
+          <div class="cc-chips-spacer"></div>
+          <button class="sbtn" onclick="sendPrompt('Write a formal asset management policy document that would satisfy SOC2 CC6.1 and ISO 27001 A.8.1 at maturity level L3')">Draft asset policy ↗</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cc" id="cc-s0-2">
+      <div class="cc-hd" onclick="tog('cc-s0-2')">
+        <div class="cc-rank">2</div>
+        <div class="cc-id">CTRL-0041*</div>
+        <div class="cc-name">Security metrics &amp; reporting baseline</div>
+        <div class="cc-from-to">
+          <span class="mat-pill-sm" style="background:rgba(239,68,68,.12);color:#A32D2D"><span style="width:6px;height:6px;border-radius:50%;background:#E24B4A;display:inline-block"></span>L1</span>
+          <span style="font-size:11px;color:var(--color-text-tertiary)">→</span>
+          <span class="mat-pill-sm" style="background:rgba(249,115,22,.12);color:#854F0B"><span style="width:6px;height:6px;border-radius:50%;background:#fb923c;display:inline-block"></span>L2</span>
+        </div>
+        <div class="cc-risk" style="color:#facc15">8<span style="font-size:9px;color:var(--color-text-tertiary)">/25</span></div>
+        <span class="cc-effort" style="background:rgba(34,197,94,.1);color:#27500A">Low</span>
+        <span class="cc-arrow-icon">›</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-grid">
+          <div class="cc-card"><div class="cc-card-lbl">What L1 means here</div><div class="cc-card-val">Security metrics produced ad-hoc. No consistent reporting cadence. Board has no structured view of posture between audits.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">What L2 requires</div><div class="cc-card-val">Monthly security report produced. Core KPIs defined (MTTR, open findings, coverage). Distributed to CISO and senior leadership.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Owner / deadline</div><div class="cc-card-val">CISO · Template draft by 07 Apr · First report issued by 15 Apr</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Evidence required</div><div class="cc-card-val">Monthly report template · Distribution list · At least 1 issued report with leadership acknowledgement</div></div>
+        </div>
+        <div class="steps-title">Uplift steps: L1 → L2</div>
+        <div class="step-list">
+          <div class="step-item"><div class="step-num" style="background:rgba(239,68,68,.15);color:#A32D2D">1</div><div class="step-text">Define 8–10 core security KPIs: open findings, MTTR by severity, control pass rate, patch SLA compliance, training completion, vendor risk count</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(239,68,68,.15);color:#A32D2D">2</div><div class="step-text">Build monthly report template in GovEx or slide format — use executive summary above as starting structure</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(239,68,68,.15);color:#A32D2D">3</div><div class="step-text">Establish fixed cadence: report produced by 5th of each month, distributed by 8th</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(239,68,68,.15);color:#A32D2D">4</div><div class="step-text">Issue April report by 15 Apr — this doubles as audit evidence of an operating metrics programme</div></div>
+        </div>
+        <!-- Framework Mapping -->
+        <div class="fw-row"><span class="fw-label">Framework mapping:</span><span class="fw-pill fw-soc2">SOC2 CC1.2</span><span class="fw-pill fw-iso">ISO 27001 A.5.36</span><span class="fw-pill fw-nist">NIST CSF GV.OV</span></div>
+        <!-- Risk Reduction -->
+        <div class="rr-bar-wrap"><div class="rr-header"><span class="rr-label">Risk reduction impact</span><span class="rr-pct" style="color:#fb923c">32%</span></div><div class="rr-track"><div class="rr-fill" style="width:32%;background:#fb923c"></div></div><div class="rr-note">Establishes visibility baseline; enables management to detect and respond to emerging risk early</div></div>
+        <!-- Progress Tracking -->
+        <div class="pt-wrap"><div class="pt-header"><span class="pt-title">Progress · CTRL-0041</span><span class="pt-status pt-status-ip">In Progress</span></div><div class="pt-steps"><div class="pt-step done"></div><div class="pt-step active"></div><div class="pt-step"></div><div class="pt-step"></div></div><div class="pt-meta"><span>Owner: CISO</span><span>Due: 11 Apr 2026</span></div></div>
+        <div class="cc-chips">
+          <span class="chip ch-r">L1 → L2 this week</span><span class="chip ch-b">Owner: CISO</span><span class="chip ch-gr">SOC2 · ISO</span>
+          <div class="cc-chips-spacer"></div>
+          <button class="sbtn" onclick="sendPrompt('Create a monthly security metrics report template with KPI definitions for MTTR, control pass rate, patch SLA compliance, training completion, and vendor risk')">Build metrics template ↗</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PHASE 1 -->
+<div class="sl">phase 1 — 0–60 days (by 03 Jun 2026) · L2 → L3 — highest risk controls first</div>
+<div class="ph-wrap">
+  <div class="ph-hd" style="background:rgba(249,115,22,.07);border-color:rgba(249,115,22,.25)">
+    <div class="ph-badge" style="background:rgba(249,115,22,.2);color:#854F0B">P1</div>
+    <div class="ph-title" style="color:#854F0B">Core process formalisation — 6 controls, 60 days</div>
+    <div class="ph-stats">
+      <span class="ph-stat" style="background:rgba(249,115,22,.1);color:#854F0B">6 controls</span>
+      <span class="ph-stat" style="background:rgba(249,115,22,.1);color:#854F0B">~35 person-days</span>
+      <span class="ph-stat" style="background:rgba(249,115,22,.1);color:#854F0B">Due 03 Jun</span>
+    </div>
+  </div>
+  <div class="ctrl-list">
+
+    <div class="cc" id="cc-p1-1">
+      <div class="cc-hd" onclick="tog('cc-p1-1')">
+        <div class="cc-rank">1</div><div class="cc-id">CTRL-0001</div>
+        <div class="cc-name">MFA on privileged accounts</div>
+        <div class="cc-from-to">
+          <span class="mat-pill-sm" style="background:rgba(249,115,22,.12);color:#854F0B"><span style="width:6px;height:6px;border-radius:50%;background:#fb923c;display:inline-block"></span>L2</span>
+          <span style="font-size:11px;color:var(--color-text-tertiary)">→</span>
+          <span class="mat-pill-sm" style="background:rgba(234,179,8,.12);color:#633806"><span style="width:6px;height:6px;border-radius:50%;background:#facc15;display:inline-block"></span>L3</span>
+        </div>
+        <div class="cc-risk" style="color:#f87171">20<span style="font-size:9px;color:var(--color-text-tertiary)">/25</span></div>
+        <span class="cc-effort" style="background:rgba(34,197,94,.1);color:#27500A">Low</span>
+        <span class="cc-arrow-icon">›</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-grid">
+          <div class="cc-card"><div class="cc-card-lbl">Gap at L2</div><div class="cc-card-val">MFA partially enforced — 3 accounts non-compliant. Policy exists but enforcement is inconsistent. No automated monitoring or exception process.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">What L3 requires</div><div class="cc-card-val">100% MFA coverage enforced via conditional access. Formal policy approved. Automated weekly SCIM compliance report. Zero exceptions without documented waiver.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Owner / deadline</div><div class="cc-card-val">K. Osei · Enforcement complete 06 Apr · Policy approved 30 Apr · Monitoring live 30 Apr</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Evidence required</div><div class="cc-card-val">Okta MFA policy config export · Weekly SCIM compliance report · Signed MFA policy document · Exception register (empty)</div></div>
+        </div>
+        <div class="steps-title">Uplift steps: L2 → L3</div>
+        <div class="step-list">
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">1</div><div class="step-text">Enforce Okta conditional access — block production access without MFA for all admin groups (48h)</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">2</div><div class="step-text">Write and approve formal MFA policy: scope, exemption process, consequence of non-compliance</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">3</div><div class="step-text">Configure automated weekly SCIM report emailed to CISO and K. Osei — flags any account without MFA</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">4</div><div class="step-text">Create MFA exception register — any waiver requires CISO sign-off and time-boxed approval</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">5</div><div class="step-text">Confirm L3 closure: 100% coverage in SCIM report for 30 consecutive days</div></div>
+        </div>
+        <!-- Framework Mapping -->
+        <div class="fw-row"><span class="fw-label">Framework mapping:</span><span class="fw-pill fw-soc2">SOC2 CC6.2</span><span class="fw-pill fw-pci">PCI DSS 8.4</span><span class="fw-pill fw-hipaa">HIPAA § 164.312(d)</span><span class="fw-pill fw-nist">NIST CSF PR.AA-01</span></div>
+        <!-- Risk Reduction -->
+        <div class="rr-bar-wrap"><div class="rr-header"><span class="rr-label">Risk reduction impact</span><span class="rr-pct" style="color:#4ade80">80%</span></div><div class="rr-track"><div class="rr-fill" style="width:80%;background:#4ade80"></div></div><div class="rr-note">Eliminates credential-stuffing risk on privileged accounts; top control for preventing account takeover</div></div>
+        <!-- Progress Tracking -->
+        <div class="pt-wrap"><div class="pt-header"><span class="pt-title">Progress · CTRL-0001</span><span class="pt-status pt-status-ip">In Progress</span></div><div class="pt-steps"><div class="pt-step done"></div><div class="pt-step active"></div><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div></div><div class="pt-meta"><span>Owner: K. Osei</span><span>Due: 30 Apr 2026</span></div></div>
+        <div class="cc-chips">
+          <span class="chip ch-o">L2 → L3 by 30 Apr</span><span class="chip ch-r">Risk: 20/25</span><span class="chip ch-b">Owner: K. Osei</span><span class="chip ch-gr">SOC2 CC6.2 · PCI 8.4 · HIPAA</span>
+          <div class="cc-chips-spacer"></div>
+          <button class="sbtn" onclick="sendPrompt('Draft a formal MFA policy document covering scope, enforcement mechanism, exception process, and review cadence for SOC2 CC6.2 compliance')">Draft MFA policy ↗</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cc" id="cc-p1-2">
+      <div class="cc-hd" onclick="tog('cc-p1-2')">
+        <div class="cc-rank">2</div><div class="cc-id">CTRL-0009</div>
+        <div class="cc-name">Data retention &amp; disposal</div>
+        <div class="cc-from-to">
+          <span class="mat-pill-sm" style="background:rgba(249,115,22,.12);color:#854F0B"><span style="width:6px;height:6px;border-radius:50%;background:#fb923c;display:inline-block"></span>L2</span>
+          <span style="font-size:11px;color:var(--color-text-tertiary)">→</span>
+          <span class="mat-pill-sm" style="background:rgba(234,179,8,.12);color:#633806"><span style="width:6px;height:6px;border-radius:50%;background:#facc15;display:inline-block"></span>L3</span>
+        </div>
+        <div class="cc-risk" style="color:#f87171">20<span style="font-size:9px;color:var(--color-text-tertiary)">/25</span></div>
+        <span class="cc-effort" style="background:rgba(249,115,22,.1);color:#854F0B">Medium</span>
+        <span class="cc-arrow-icon">›</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-grid">
+          <div class="cc-card"><div class="cc-card-lbl">Gap at L2</div><div class="cc-card-val">S3 lifecycle rules applied to some buckets but missing on two production stores. No deletion verification log. DPO not signed off on retention schedule.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">What L3 requires</div><div class="cc-card-val">All data stores have defined retention schedules. Lifecycle rules consistently enforced. Deletion certificates produced. DPO approved schedule. Monthly compliance check.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Owner / deadline</div><div class="cc-card-val">A. Chen + DPO · S3 rules applied by 08 Apr · Full policy by 15 May</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Evidence required</div><div class="cc-card-val">AWS Config s3-lifecycle-policy-check passing · Retention schedule (DPO-signed) · Deletion verification log · Monthly check report</div></div>
+        </div>
+        <div class="steps-title">Uplift steps: L2 → L3</div>
+        <div class="step-list">
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">1</div><div class="step-text">Apply S3 lifecycle rules to both non-compliant buckets immediately (this week)</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">2</div><div class="step-text">Produce a full data retention schedule covering all data classes — DPO to review and sign by 01 May</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">3</div><div class="step-text">Establish deletion verification process: automated deletion events logged to CloudTrail and summarised monthly</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">4</div><div class="step-text">Document legal hold procedure — any data under legal hold must be explicitly registered and exempted</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">5</div><div class="step-text">Enable AWS Config rule s3-lifecycle-policy-check — confirm green across all buckets by 15 May</div></div>
+        </div>
+        <!-- Framework Mapping -->
+        <div class="fw-row"><span class="fw-label">Framework mapping:</span><span class="fw-pill fw-gdpr">GDPR Art. 5(1)(e)</span><span class="fw-pill fw-hipaa">HIPAA § 164.530(j)</span><span class="fw-pill fw-soc2">SOC2 A1.2</span></div>
+        <!-- Risk Reduction -->
+        <div class="rr-bar-wrap"><div class="rr-header"><span class="rr-label">Risk reduction impact</span><span class="rr-pct" style="color:#4ade80">80%</span></div><div class="rr-track"><div class="rr-fill" style="width:80%;background:#4ade80"></div></div><div class="rr-note">Reduces regulatory exposure from unlawful retention; prevents data subject rights breaches under GDPR/HIPAA</div></div>
+        <!-- Progress Tracking -->
+        <div class="pt-wrap"><div class="pt-header"><span class="pt-title">Progress · CTRL-0009</span><span class="pt-status pt-status-ip">In Progress</span></div><div class="pt-steps"><div class="pt-step done"></div><div class="pt-step active"></div><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div></div><div class="pt-meta"><span>Owner: A. Chen + DPO</span><span>Due: 15 May 2026</span></div></div>
+        <div class="cc-chips">
+          <span class="chip ch-o">L2 → L3 by 15 May</span><span class="chip ch-r">Risk: 20/25</span><span class="chip ch-b">Owner: A. Chen + DPO</span><span class="chip ch-gr">GDPR · HIPAA · SOC2</span>
+          <div class="cc-chips-spacer"></div>
+          <button class="sbtn" onclick="sendPrompt('Write a data retention schedule template covering Public, Internal, Confidential, and Restricted data classes with retention periods aligned to GDPR, HIPAA, and SOC2')">Retention schedule ↗</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cc" id="cc-p1-3">
+      <div class="cc-hd" onclick="tog('cc-p1-3')">
+        <div class="cc-rank">3</div><div class="cc-id">CTRL-0016</div>
+        <div class="cc-name">Incident response plan</div>
+        <div class="cc-from-to">
+          <span class="mat-pill-sm" style="background:rgba(249,115,22,.12);color:#854F0B"><span style="width:6px;height:6px;border-radius:50%;background:#fb923c;display:inline-block"></span>L2</span>
+          <span style="font-size:11px;color:var(--color-text-tertiary)">→</span>
+          <span class="mat-pill-sm" style="background:rgba(234,179,8,.12);color:#633806"><span style="width:6px;height:6px;border-radius:50%;background:#facc15;display:inline-block"></span>L3</span>
+        </div>
+        <div class="cc-risk" style="color:#f87171">18<span style="font-size:9px;color:var(--color-text-tertiary)">/25</span></div>
+        <span class="cc-effort" style="background:rgba(249,115,22,.1);color:#854F0B">Medium</span>
+        <span class="cc-arrow-icon">›</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-grid">
+          <div class="cc-card"><div class="cc-card-lbl">Gap at L2</div><div class="cc-card-val">IR plan v3 documented but 14 months stale. Inconsistently followed. No tabletop exercise conducted. CISO not signed off.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">What L3 requires</div><div class="cc-card-val">Current, approved IR plan v4. Annual tabletop exercise completed with PIR. GDPR 72h and HIPAA 60d breach timelines explicit. Roles tested.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Owner / deadline</div><div class="cc-card-val">L. Park · Plan v4 by 10 Apr · Tabletop scheduled by 30 Apr · Completed by 30 May</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Evidence required</div><div class="cc-card-val">IR plan v4 (CISO-signed) · Tabletop exercise attendance + scenario doc · PIR report · Lessons-learned log</div></div>
+        </div>
+        <div class="steps-title">Uplift steps: L2 → L3</div>
+        <div class="step-list">
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">1</div><div class="step-text">L. Park to redline v3 → v4 by 08 Apr: update cloud tooling refs, escalation paths, regulatory notification timelines</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">2</div><div class="step-text">CISO review and sign-off by 10 Apr (hard deadline — before audit window)</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">3</div><div class="step-text">Design tabletop scenario — ransomware or data breach scenario recommended for maximum coverage</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">4</div><div class="step-text">Run tabletop with CISO, legal, engineering leads, and HR — schedule for week of 12 May</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">5</div><div class="step-text">Produce PIR from tabletop — update plan v4 with findings. This confirms the L3 "tested" gate.</div></div>
+        </div>
+        <!-- Framework Mapping -->
+        <div class="fw-row"><span class="fw-label">Framework mapping:</span><span class="fw-pill fw-soc2">SOC2 CC7.3</span><span class="fw-pill fw-nist">NIST 800-61r2</span><span class="fw-pill fw-iso">ISO 27001 A.5.26</span><span class="fw-pill fw-gdpr">GDPR Art. 33</span></div>
+        <!-- Risk Reduction -->
+        <div class="rr-bar-wrap"><div class="rr-header"><span class="rr-label">Risk reduction impact</span><span class="rr-pct" style="color:#4ade80">72%</span></div><div class="rr-track"><div class="rr-fill" style="width:72%;background:#4ade80"></div></div><div class="rr-note">Reduces breach notification risk; tested IR plan proven to cut incident containment time by ~50%</div></div>
+        <!-- Progress Tracking -->
+        <div class="pt-wrap"><div class="pt-header"><span class="pt-title">Progress · CTRL-0016</span><span class="pt-status pt-status-ns">Not Started</span></div><div class="pt-steps"><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div></div><div class="pt-meta"><span>Owner: L. Park</span><span>Due: 30 May 2026</span></div></div>
+        <div class="cc-chips">
+          <span class="chip ch-o">L2 → L3 by 30 May</span><span class="chip ch-r">Risk: 18/25</span><span class="chip ch-b">Owner: L. Park</span><span class="chip ch-gr">SOC2 · NIST 800-61 · ISO</span>
+          <div class="cc-chips-spacer"></div>
+          <button class="sbtn" onclick="sendPrompt('Design a ransomware tabletop exercise scenario for our incident response team, covering detection, containment, GDPR 72h notification, and recovery phases')">Design tabletop ↗</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cc" id="cc-p1-4">
+      <div class="cc-hd" onclick="tog('cc-p1-4')">
+        <div class="cc-rank">4</div><div class="cc-id">CTRL-0008</div>
+        <div class="cc-name">Data classification labelling</div>
+        <div class="cc-from-to">
+          <span class="mat-pill-sm" style="background:rgba(249,115,22,.12);color:#854F0B"><span style="width:6px;height:6px;border-radius:50%;background:#fb923c;display:inline-block"></span>L2</span>
+          <span style="font-size:11px;color:var(--color-text-tertiary)">→</span>
+          <span class="mat-pill-sm" style="background:rgba(234,179,8,.12);color:#633806"><span style="width:6px;height:6px;border-radius:50%;background:#facc15;display:inline-block"></span>L3</span>
+        </div>
+        <div class="cc-risk" style="color:#f87171">16<span style="font-size:9px;color:var(--color-text-tertiary)">/25</span></div>
+        <span class="cc-effort" style="background:rgba(239,68,68,.1);color:#A32D2D">High</span>
+        <span class="cc-arrow-icon">›</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-grid">
+          <div class="cc-card"><div class="cc-card-lbl">Gap at L2</div><div class="cc-card-val">Classification policy exists but only 54% of assets tagged. Manual, inconsistent process. No automated discovery. Data owners not formally assigned.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">What L3 requires</div><div class="cc-card-val">Formal classification policy approved. All data assets classified ≥85%. Data owners assigned. Annual re-classification review scheduled.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Owner / deadline</div><div class="cc-card-val">A. Chen · 85% coverage by 30 May · Policy approved by 01 May</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Evidence required</div><div class="cc-card-val">Macie / Varonis scan report · Classification coverage dashboard ≥85% · Signed policy · Data owner register</div></div>
+        </div>
+        <div class="steps-title">Uplift steps: L2 → L3</div>
+        <div class="step-list">
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">1</div><div class="step-text">Enable Amazon Macie across all S3 buckets — run automated sensitive data discovery scan within 5 days</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">2</div><div class="step-text">Apply default classification of Confidential to all currently untagged assets as a temporary measure</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">3</div><div class="step-text">Assign data owners for every asset — use Terraform resource tagging to enforce Owner tag on all new resources</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">4</div><div class="step-text">Formalise and approve classification policy (4 tiers: Public / Internal / Confidential / Restricted)</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">5</div><div class="step-text">Schedule annual re-classification workshop — all data owners validate their assets each year</div></div>
+        </div>
+        <!-- Framework Mapping -->
+        <div class="fw-row"><span class="fw-label">Framework mapping:</span><span class="fw-pill fw-soc2">SOC2 CC6.1</span><span class="fw-pill fw-gdpr">GDPR Art. 32</span><span class="fw-pill fw-iso">ISO 27001 A.5.12</span></div>
+        <!-- Risk Reduction -->
+        <div class="rr-bar-wrap"><div class="rr-header"><span class="rr-label">Risk reduction impact</span><span class="rr-pct" style="color:#fb923c">64%</span></div><div class="rr-track"><div class="rr-fill" style="width:64%;background:#fb923c"></div></div><div class="rr-note">Enables DLP enforcement and access controls; without classification, 46% of assets have undefined handling rules</div></div>
+        <!-- Progress Tracking -->
+        <div class="pt-wrap"><div class="pt-header"><span class="pt-title">Progress · CTRL-0008</span><span class="pt-status pt-status-ns">Not Started</span></div><div class="pt-steps"><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div></div><div class="pt-meta"><span>Owner: A. Chen</span><span>Due: 30 May 2026</span></div></div>
+        <div class="cc-chips">
+          <span class="chip ch-o">L2 → L3 by 30 May</span><span class="chip ch-r">Risk: 16/25</span><span class="chip ch-b">Owner: A. Chen</span><span class="chip ch-gr">SOC2 · GDPR · ISO</span>
+          <div class="cc-chips-spacer"></div>
+          <button class="sbtn" onclick="sendPrompt('Create a data classification framework with four tiers (Public, Internal, Confidential, Restricted), handling rules, labelling requirements, and data owner responsibilities')">Classification framework ↗</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cc" id="cc-p1-5">
+      <div class="cc-hd" onclick="tog('cc-p1-5')">
+        <div class="cc-rank">5</div><div class="cc-id">CTRL-0025</div>
+        <div class="cc-name">Vendor security assessments</div>
+        <div class="cc-from-to">
+          <span class="mat-pill-sm" style="background:rgba(249,115,22,.12);color:#854F0B"><span style="width:6px;height:6px;border-radius:50%;background:#fb923c;display:inline-block"></span>L2</span>
+          <span style="font-size:11px;color:var(--color-text-tertiary)">→</span>
+          <span class="mat-pill-sm" style="background:rgba(234,179,8,.12);color:#633806"><span style="width:6px;height:6px;border-radius:50%;background:#facc15;display:inline-block"></span>L3</span>
+        </div>
+        <div class="cc-risk" style="color:#f87171">16<span style="font-size:9px;color:var(--color-text-tertiary)">/25</span></div>
+        <span class="cc-effort" style="background:rgba(249,115,22,.1);color:#854F0B">Medium</span>
+        <span class="cc-arrow-icon">›</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-grid">
+          <div class="cc-card"><div class="cc-card-lbl">Gap at L2</div><div class="cc-card-val">Assessment process exists but inconsistently applied. Snowflake VSAQ 60d overdue. XYZ Corp scored 43/100 with no remediation plan. No annual calendar.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">What L3 requires</div><div class="cc-card-val">All Tier 1 vendors assessed annually on schedule. Scoring threshold enforced (≥70). Remediation notices issued. Risk register current. Annual assessment calendar in place.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Owner / deadline</div><div class="cc-card-val">CISO · Snowflake VSAQ by 15 Apr · XYZ Corp remediation notice by 10 Apr · Calendar by 30 Apr</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Evidence required</div><div class="cc-card-val">Completed VSAQs for all Tier 1 vendors · Scoring matrix · Remediation notices sent · Annual assessment calendar</div></div>
+        </div>
+        <div class="steps-title">Uplift steps: L2 → L3</div>
+        <div class="step-list">
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">1</div><div class="step-text">Issue formal remediation notice to XYZ Corp — 30-day response window, escalate to commercial if no response</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">2</div><div class="step-text">Complete Snowflake VSAQ by 15 Apr — assign to CISO team member with vendor relationship</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">3</div><div class="step-text">Build annual vendor assessment calendar: all Tier 1 vendors assessed by their contract anniversary date</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">4</div><div class="step-text">Formalise scoring threshold policy — vendors below 70/100 trigger mandatory remediation plan or contract review</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">5</div><div class="step-text">Update vendor risk register with current scores and next assessment dates — make this a standing agenda item quarterly</div></div>
+        </div>
+        <!-- Framework Mapping -->
+        <div class="fw-row"><span class="fw-label">Framework mapping:</span><span class="fw-pill fw-soc2">SOC2 CC9.2</span><span class="fw-pill fw-iso">ISO 27001 A.5.19</span><span class="fw-pill fw-gdpr">GDPR Art. 28</span></div>
+        <!-- Risk Reduction -->
+        <div class="rr-bar-wrap"><div class="rr-header"><span class="rr-label">Risk reduction impact</span><span class="rr-pct" style="color:#fb923c">64%</span></div><div class="rr-track"><div class="rr-fill" style="width:64%;background:#fb923c"></div></div><div class="rr-note">Addresses third-party breach vector; vendor-originated breaches account for ~29% of incidents industry-wide</div></div>
+        <!-- Progress Tracking -->
+        <div class="pt-wrap"><div class="pt-header"><span class="pt-title">Progress · CTRL-0025</span><span class="pt-status pt-status-ns">Not Started</span></div><div class="pt-steps"><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div></div><div class="pt-meta"><span>Owner: CISO</span><span>Due: 30 May 2026</span></div></div>
+        <div class="cc-chips">
+          <span class="chip ch-o">L2 → L3 by 30 May</span><span class="chip ch-r">Risk: 16/25</span><span class="chip ch-b">Owner: CISO</span><span class="chip ch-gr">SOC2 · ISO · GDPR</span>
+          <div class="cc-chips-spacer"></div>
+          <button class="sbtn" onclick="sendPrompt('Build a vendor security assessment programme including scoring rubric, annual calendar template, threshold policy, and remediation notice process')">Build vendor programme ↗</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cc" id="cc-p1-6">
+      <div class="cc-hd" onclick="tog('cc-p1-6')">
+        <div class="cc-rank">6</div><div class="cc-id">CTRL-0020</div>
+        <div class="cc-name">Forensic evidence preservation</div>
+        <div class="cc-from-to">
+          <span class="mat-pill-sm" style="background:rgba(249,115,22,.12);color:#854F0B"><span style="width:6px;height:6px;border-radius:50%;background:#fb923c;display:inline-block"></span>L2</span>
+          <span style="font-size:11px;color:var(--color-text-tertiary)">→</span>
+          <span class="mat-pill-sm" style="background:rgba(234,179,8,.12);color:#633806"><span style="width:6px;height:6px;border-radius:50%;background:#facc15;display:inline-block"></span>L3</span>
+        </div>
+        <div class="cc-risk" style="color:#facc15">10<span style="font-size:9px;color:var(--color-text-tertiary)">/25</span></div>
+        <span class="cc-effort" style="background:rgba(239,68,68,.1);color:#A32D2D">High</span>
+        <span class="cc-arrow-icon">›</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-grid">
+          <div class="cc-card"><div class="cc-card-lbl">Gap at L2</div><div class="cc-card-val">Chain-of-custody procedure documented but entirely manual. No forensic tooling deployed. SOC team not trained on evidence collection.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">What L3 requires</div><div class="cc-card-val">Standardised evidence collection procedure. At least one forensic tool evaluated/selected. SOC team trained. Chain-of-custody log maintained per incident.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Owner / deadline</div><div class="cc-card-val">L. Park · Tool evaluation by 30 Apr · SOC training by 03 Jun</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Evidence required</div><div class="cc-card-val">Tool evaluation report · Updated procedure doc · SOC training completion records · CoC log from at least one incident</div></div>
+        </div>
+        <div class="steps-title">Uplift steps: L2 → L3</div>
+        <div class="step-list">
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">1</div><div class="step-text">Evaluate Velociraptor (open-source) or KAPE for endpoint forensic collection — produce a 1-page evaluation report</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">2</div><div class="step-text">Update chain-of-custody procedure to include digital evidence handling, hash verification, and storage location</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">3</div><div class="step-text">Train SOC team (L. Park + 2 analysts) on evidence collection procedure — 2h session with sign-off sheet</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(249,115,22,.15);color:#854F0B">4</div><div class="step-text">On the next P1/P2 incident: apply the procedure and produce a chain-of-custody log as live evidence of L3 operation</div></div>
+        </div>
+        <!-- Framework Mapping -->
+        <div class="fw-row"><span class="fw-label">Framework mapping:</span><span class="fw-pill fw-iso">ISO 27001 A.5.28</span><span class="fw-pill fw-nist">NIST 800-86</span></div>
+        <!-- Risk Reduction -->
+        <div class="rr-bar-wrap"><div class="rr-header"><span class="rr-label">Risk reduction impact</span><span class="rr-pct" style="color:#fb923c">40%</span></div><div class="rr-track"><div class="rr-fill" style="width:40%;background:#fb923c"></div></div><div class="rr-note">Ensures evidence admissibility in legal proceedings; reduces litigation risk from improper evidence handling</div></div>
+        <!-- Progress Tracking -->
+        <div class="pt-wrap"><div class="pt-header"><span class="pt-title">Progress · CTRL-0020</span><span class="pt-status pt-status-ns">Not Started</span></div><div class="pt-steps"><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div></div><div class="pt-meta"><span>Owner: L. Park</span><span>Due: 03 Jun 2026</span></div></div>
+        <div class="cc-chips">
+          <span class="chip ch-o">L2 → L3 by 03 Jun</span><span class="chip ch-y">Risk: 10/25</span><span class="chip ch-b">Owner: L. Park</span><span class="chip ch-gr">ISO · NIST</span>
+          <div class="cc-chips-spacer"></div>
+          <button class="sbtn" onclick="sendPrompt('Write a digital forensic evidence collection procedure covering chain-of-custody, hash verification, evidence storage, and legal admissibility requirements')">Evidence procedure ↗</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PHASE 2 -->
+<div class="sl">phase 2 — 61–120 days (04 Jun – 01 Aug 2026) · tooling &amp; automation uplift — 5 controls</div>
+<div class="ph-wrap">
+  <div class="ph-hd" style="background:rgba(234,179,8,.07);border-color:rgba(234,179,8,.25)">
+    <div class="ph-badge" style="background:rgba(234,179,8,.18);color:#633806">P2</div>
+    <div class="ph-title" style="color:#633806">Tooling, automation &amp; policy maturation — 5 controls, 60 days</div>
+    <div class="ph-stats">
+      <span class="ph-stat" style="background:rgba(234,179,8,.1);color:#633806">5 controls</span>
+      <span class="ph-stat" style="background:rgba(234,179,8,.1);color:#633806">~40 person-days</span>
+      <span class="ph-stat" style="background:rgba(234,179,8,.1);color:#633806">Due 01 Aug</span>
+    </div>
+  </div>
+  <div class="ctrl-list">
+    <div class="cc" id="cc-p2-1">
+      <div class="cc-hd" onclick="tog('cc-p2-1')">
+        <div class="cc-rank">1</div><div class="cc-id">CTRL-0002</div>
+        <div class="cc-name">Least-privilege access provisioning</div>
+        <div class="cc-from-to"><span class="mat-pill-sm" style="background:rgba(249,115,22,.12);color:#854F0B"><span style="width:6px;height:6px;border-radius:50%;background:#fb923c;display:inline-block"></span>L2</span><span style="font-size:11px;color:var(--color-text-tertiary)">→</span><span class="mat-pill-sm" style="background:rgba(234,179,8,.12);color:#633806"><span style="width:6px;height:6px;border-radius:50%;background:#facc15;display:inline-block"></span>L3</span></div>
+        <div class="cc-risk" style="color:#fb923c">15<span style="font-size:9px;color:var(--color-text-tertiary)">/25</span></div>
+        <span class="cc-effort" style="background:rgba(249,115,22,.1);color:#854F0B">Medium</span>
+        <span class="cc-arrow-icon">›</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-grid">
+          <div class="cc-card"><div class="cc-card-lbl">Gap at L2</div><div class="cc-card-val">Access reviews conducted but inconsistently. No formal role-based access model. Over-provisioned accounts not systematically remediated. Exception process undocumented.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">What L3 requires</div><div class="cc-card-val">Documented RBAC model. Quarterly access reviews completed on schedule with evidence. Over-privileged accounts remediated within SLA. Exception register maintained.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Owner / deadline</div><div class="cc-card-val">K. Osei · RBAC model by 15 Jun · Q2 access review complete by 01 Aug</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Evidence required</div><div class="cc-card-val">RBAC model document · Okta Q2 access review certification export · Remediation log · Exception register</div></div>
+        </div>
+        <div class="steps-title">Key uplift actions</div>
+        <div class="step-list">
+          <div class="step-item"><div class="step-num" style="background:rgba(234,179,8,.15);color:#633806">1</div><div class="step-text">Document RBAC model — define role templates for each job function and corresponding permission sets</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(234,179,8,.15);color:#633806">2</div><div class="step-text">Run Q2 Okta access certification campaign — all managers must certify their direct reports' access by 01 Aug</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(234,179,8,.15);color:#633806">3</div><div class="step-text">Remediate all flagged over-privileged accounts within 5 business days of identification</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(234,179,8,.15);color:#633806">4</div><div class="step-text">Formalise exception process: any access above RBAC template requires manager + CISO approval, time-limited</div></div>
+        </div>
+        <!-- Framework Mapping -->
+        <div class="fw-row"><span class="fw-label">Framework mapping:</span><span class="fw-pill fw-soc2">SOC2 CC6.3</span><span class="fw-pill fw-pci">PCI DSS 7.2</span><span class="fw-pill fw-iso">ISO 27001 A.5.15</span><span class="fw-pill fw-nist">NIST CSF PR.AA-05</span></div>
+        <!-- Risk Reduction -->
+        <div class="rr-bar-wrap"><div class="rr-header"><span class="rr-label">Risk reduction impact</span><span class="rr-pct" style="color:#fb923c">60%</span></div><div class="rr-track"><div class="rr-fill" style="width:60%;background:#fb923c"></div></div><div class="rr-note">Limits blast radius of compromised accounts; formal RBAC eliminates standing over-privilege across all roles</div></div>
+        <!-- Progress Tracking -->
+        <div class="pt-wrap"><div class="pt-header"><span class="pt-title">Progress · CTRL-0002</span><span class="pt-status pt-status-ns">Not Started</span></div><div class="pt-steps"><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div></div><div class="pt-meta"><span>Owner: K. Osei</span><span>Due: 01 Aug 2026</span></div></div>
+        <div class="cc-chips"><span class="chip ch-y">L2 → L3 by 01 Aug</span><span class="chip ch-b">Owner: K. Osei</span><span class="chip ch-gr">SOC2 · ISO · NIST</span><div class="cc-chips-spacer"></div><button class="sbtn" onclick="sendPrompt('Design a role-based access control model for a SaaS company with engineering, product, finance, HR, and security roles, including permission templates for each')">Design RBAC model ↗</button></div>
+      </div>
+    </div>
+    <div class="cc" id="cc-p2-2">
+      <div class="cc-hd" onclick="tog('cc-p2-2')">
+        <div class="cc-rank">2</div><div class="cc-id">CTRL-0010</div>
+        <div class="cc-name">DLP — data loss prevention</div>
+        <div class="cc-from-to"><span class="mat-pill-sm" style="background:rgba(249,115,22,.12);color:#854F0B"><span style="width:6px;height:6px;border-radius:50%;background:#fb923c;display:inline-block"></span>L2</span><span style="font-size:11px;color:var(--color-text-tertiary)">→</span><span class="mat-pill-sm" style="background:rgba(234,179,8,.12);color:#633806"><span style="width:6px;height:6px;border-radius:50%;background:#facc15;display:inline-block"></span>L3</span></div>
+        <div class="cc-risk" style="color:#fb923c">12<span style="font-size:9px;color:var(--color-text-tertiary)">/25</span></div>
+        <span class="cc-effort" style="background:rgba(249,115,22,.1);color:#854F0B">Medium</span>
+        <span class="cc-arrow-icon">›</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-grid">
+          <div class="cc-card"><div class="cc-card-lbl">Gap at L2</div><div class="cc-card-val">DLP rules active on email and cloud but not endpoint or SaaS apps. High false-positive rate. Coverage gap report not completed. No exception process documented.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">What L3 requires</div><div class="cc-card-val">DLP coverage across email, cloud, endpoint, and priority SaaS. Tuned rules with acceptable FP rate. Monthly DLP incident report. Formal exception process.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Owner / deadline</div><div class="cc-card-val">A. Chen · Coverage gap report by 15 Jun · Endpoint DLP by 01 Aug</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Evidence required</div><div class="cc-card-val">Coverage gap report · Endpoint DLP policy config · Monthly DLP incident report · Exception process doc</div></div>
+        </div>
+        <div class="steps-title">Key uplift actions</div>
+        <div class="step-list">
+          <div class="step-item"><div class="step-num" style="background:rgba(234,179,8,.15);color:#633806">1</div><div class="step-text">Complete DLP coverage gap report — map current rules against all data channels (email, cloud, endpoint, SaaS)</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(234,179,8,.15);color:#633806">2</div><div class="step-text">Extend Microsoft Purview DLP policies to endpoint and priority SaaS (Salesforce, Slack)</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(234,179,8,.15);color:#633806">3</div><div class="step-text">Tune existing rules — reduce false positives by 50% through allowlist refinement</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(234,179,8,.15);color:#633806">4</div><div class="step-text">Produce monthly DLP incident report — classify by severity, channel, and resolution</div></div>
+        </div>
+        <!-- Framework Mapping -->
+        <div class="fw-row"><span class="fw-label">Framework mapping:</span><span class="fw-pill fw-iso">ISO 27001 A.8.12</span><span class="fw-pill fw-nist">NIST CSF PR.DS-05</span><span class="fw-pill fw-gdpr">GDPR Art. 32</span></div>
+        <!-- Risk Reduction -->
+        <div class="rr-bar-wrap"><div class="rr-header"><span class="rr-label">Risk reduction impact</span><span class="rr-pct" style="color:#fb923c">48%</span></div><div class="rr-track"><div class="rr-fill" style="width:48%;background:#fb923c"></div></div><div class="rr-note">Closes endpoint and SaaS exfiltration gaps; full-channel DLP coverage directly supports GDPR Art. 32 obligations</div></div>
+        <!-- Progress Tracking -->
+        <div class="pt-wrap"><div class="pt-header"><span class="pt-title">Progress · CTRL-0010</span><span class="pt-status pt-status-ns">Not Started</span></div><div class="pt-steps"><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div></div><div class="pt-meta"><span>Owner: A. Chen</span><span>Due: 01 Aug 2026</span></div></div>
+        <div class="cc-chips"><span class="chip ch-y">L2 → L3 by 01 Aug</span><span class="chip ch-b">Owner: A. Chen</span><span class="chip ch-gr">ISO · NIST · GDPR</span><div class="cc-chips-spacer"></div><button class="sbtn" onclick="sendPrompt('Design a DLP rule set for Microsoft Purview covering email exfiltration, cloud storage upload, and endpoint copy for Confidential and Restricted data')">Design DLP ruleset ↗</button></div>
+      </div>
+    </div>
+    <div class="cc" id="cc-p2-3">
+      <div class="cc-hd" onclick="tog('cc-p2-3')">
+        <div class="cc-rank">3</div><div class="cc-id">CTRL-0029</div><div class="cc-name">Zero-trust network access (ZTNA)</div>
+        <div class="cc-from-to"><span class="mat-pill-sm" style="background:rgba(249,115,22,.12);color:#854F0B"><span style="width:6px;height:6px;border-radius:50%;background:#fb923c;display:inline-block"></span>L2</span><span style="font-size:11px;color:var(--color-text-tertiary)">→</span><span class="mat-pill-sm" style="background:rgba(234,179,8,.12);color:#633806"><span style="width:6px;height:6px;border-radius:50%;background:#facc15;display:inline-block"></span>L3</span></div>
+        <div class="cc-risk" style="color:#fb923c">14<span style="font-size:9px;color:var(--color-text-tertiary)">/25</span></div>
+        <span class="cc-effort" style="background:rgba(239,68,68,.1);color:#A32D2D">High</span><span class="cc-arrow-icon">›</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-grid">
+          <div class="cc-card"><div class="cc-card-lbl">Gap at L2</div><div class="cc-card-val">ZTNA partially deployed via Cloudflare Access. No formal policy document. VPN deprecation plan in draft only. Device posture checks not enforced.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">What L3 requires</div><div class="cc-card-val">Formal ZTNA policy approved. All internal apps behind identity-aware proxy. Device posture enforced. VPN deprecation timeline committed.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Owner / deadline</div><div class="cc-card-val">M. Tran · Policy by 01 Jul · All-apps coverage by 01 Aug</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Evidence required</div><div class="cc-card-val">ZTNA policy doc · Cloudflare Access app coverage report · Device posture policy config · VPN deprecation plan with dates</div></div>
+        </div>
+        <div class="steps-title">Key uplift actions</div>
+        <div class="step-list">
+          <div class="step-item"><div class="step-num" style="background:rgba(234,179,8,.15);color:#633806">1</div><div class="step-text">Finalise and approve ZTNA policy document — include scope, device posture requirements, and exception process</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(234,179,8,.15);color:#633806">2</div><div class="step-text">Complete Cloudflare Access rollout to all remaining internal applications (currently partial)</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(234,179,8,.15);color:#633806">3</div><div class="step-text">Enable device posture checks — require managed device with current OS and AV for production access</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(234,179,8,.15);color:#633806">4</div><div class="step-text">Publish VPN deprecation timeline — target Q4 2026 for full VPN retirement</div></div>
+        </div>
+        <!-- Framework Mapping -->
+        <div class="fw-row"><span class="fw-label">Framework mapping:</span><span class="fw-pill fw-nist">NIST CSF PR.AA-05</span><span class="fw-pill fw-iso">ISO 27001 A.8.20</span></div>
+        <!-- Risk Reduction -->
+        <div class="rr-bar-wrap"><div class="rr-header"><span class="rr-label">Risk reduction impact</span><span class="rr-pct" style="color:#fb923c">56%</span></div><div class="rr-track"><div class="rr-fill" style="width:56%;background:#fb923c"></div></div><div class="rr-note">Replaces perimeter-trust model; eliminates lateral movement risk that VPN architectures inherently allow</div></div>
+        <!-- Progress Tracking -->
+        <div class="pt-wrap"><div class="pt-header"><span class="pt-title">Progress · CTRL-0029</span><span class="pt-status pt-status-ns">Not Started</span></div><div class="pt-steps"><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div></div><div class="pt-meta"><span>Owner: M. Tran</span><span>Due: 01 Aug 2026</span></div></div>
+        <div class="cc-chips"><span class="chip ch-y">L2 → L3 by 01 Aug</span><span class="chip ch-b">Owner: M. Tran</span><span class="chip ch-gr">NIST · ISO</span><div class="cc-chips-spacer"></div><button class="sbtn" onclick="sendPrompt('Write a zero-trust network access policy covering identity verification, device posture requirements, application access controls, and VPN deprecation plan')">ZTNA policy draft ↗</button></div>
+      </div>
+    </div>
+    <div class="cc" id="cc-p2-4">
+      <div class="cc-hd" onclick="tog('cc-p2-4')">
+        <div class="cc-rank">4</div><div class="cc-id">CTRL-0030</div><div class="cc-name">Supply chain software integrity (SBOM)</div>
+        <div class="cc-from-to"><span class="mat-pill-sm" style="background:rgba(249,115,22,.12);color:#854F0B"><span style="width:6px;height:6px;border-radius:50%;background:#fb923c;display:inline-block"></span>L2</span><span style="font-size:11px;color:var(--color-text-tertiary)">→</span><span class="mat-pill-sm" style="background:rgba(234,179,8,.12);color:#633806"><span style="width:6px;height:6px;border-radius:50%;background:#facc15;display:inline-block"></span>L3</span></div>
+        <div class="cc-risk" style="color:#fb923c">14<span style="font-size:9px;color:var(--color-text-tertiary)">/25</span></div>
+        <span class="cc-effort" style="background:rgba(249,115,22,.1);color:#854F0B">Medium</span><span class="cc-arrow-icon">›</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-grid">
+          <div class="cc-card"><div class="cc-card-lbl">Gap at L2</div><div class="cc-card-val">SBOM generation running in some pipelines but not all. Supply chain security policy in draft. Dependency review not integrated into PR process. No formal process.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">What L3 requires</div><div class="cc-card-val">SBOM generated for 100% of builds. Formal supply chain security policy approved. Dependency review gates blocking vulnerable imports. Policy consistently applied.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Owner / deadline</div><div class="cc-card-val">M. Tran · Policy by 15 Jun · 100% SBOM coverage by 01 Aug</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Evidence required</div><div class="cc-card-val">Supply chain security policy · SBOM coverage report (all repos) · Grype/Snyk PR check config · Sample PR blocked by vuln dep</div></div>
+        </div>
+        <div class="steps-title">Key uplift actions</div>
+        <div class="step-list">
+          <div class="step-item"><div class="step-num" style="background:rgba(234,179,8,.15);color:#633806">1</div><div class="step-text">Extend Syft/SBOM generation to all remaining repositories — automate in GitHub Actions</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(234,179,8,.15);color:#633806">2</div><div class="step-text">Integrate Grype vulnerability check as a required PR status check — block merges with Critical CVEs</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(234,179,8,.15);color:#633806">3</div><div class="step-text">Finalise and publish supply chain security policy — reference NIST SSDF and EO 14028</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(234,179,8,.15);color:#633806">4</div><div class="step-text">Publish SBOM artifacts to GovEx evidence vault per build — this is the L3 evidence stream</div></div>
+        </div>
+        <!-- Framework Mapping -->
+        <div class="fw-row"><span class="fw-label">Framework mapping:</span><span class="fw-pill fw-nist">NIST SSDF</span><span class="fw-pill fw-iso">ISO 27001 A.8.30</span></div>
+        <!-- Risk Reduction -->
+        <div class="rr-bar-wrap"><div class="rr-header"><span class="rr-label">Risk reduction impact</span><span class="rr-pct" style="color:#fb923c">56%</span></div><div class="rr-track"><div class="rr-fill" style="width:56%;background:#fb923c"></div></div><div class="rr-note">Provides full software bill of materials visibility; enables rapid response to supply chain CVEs like Log4Shell</div></div>
+        <!-- Progress Tracking -->
+        <div class="pt-wrap"><div class="pt-header"><span class="pt-title">Progress · CTRL-0030</span><span class="pt-status pt-status-ns">Not Started</span></div><div class="pt-steps"><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div></div><div class="pt-meta"><span>Owner: M. Tran</span><span>Due: 01 Aug 2026</span></div></div>
+        <div class="cc-chips"><span class="chip ch-y">L2 → L3 by 01 Aug</span><span class="chip ch-b">Owner: M. Tran</span><span class="chip ch-gr">NIST · ISO</span><div class="cc-chips-spacer"></div><button class="sbtn" onclick="sendPrompt('Write a software supply chain security policy aligned to NIST SSDF and EO 14028, covering SBOM generation, dependency scanning, and third-party component approval')">Supply chain policy ↗</button></div>
+      </div>
+    </div>
+    <div class="cc" id="cc-p2-5">
+      <div class="cc-hd" onclick="tog('cc-p2-5')">
+        <div class="cc-rank">5</div><div class="cc-id">CTRL-0047</div><div class="cc-name">Data subject rights (DSR) process</div>
+        <div class="cc-from-to"><span class="mat-pill-sm" style="background:rgba(249,115,22,.12);color:#854F0B"><span style="width:6px;height:6px;border-radius:50%;background:#fb923c;display:inline-block"></span>L2</span><span style="font-size:11px;color:var(--color-text-tertiary)">→</span><span class="mat-pill-sm" style="background:rgba(234,179,8,.12);color:#633806"><span style="width:6px;height:6px;border-radius:50%;background:#facc15;display:inline-block"></span>L3</span></div>
+        <div class="cc-risk" style="color:#facc15">12<span style="font-size:9px;color:var(--color-text-tertiary)">/25</span></div>
+        <span class="cc-effort" style="background:rgba(249,115,22,.1);color:#854F0B">Medium</span><span class="cc-arrow-icon">›</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-grid">
+          <div class="cc-card"><div class="cc-card-lbl">Gap at L2</div><div class="cc-card-val">DSR process documented but inconsistently applied. Response times not tracked against GDPR 30-day deadline. No automated request intake. DPO sign-off missing.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">What L3 requires</div><div class="cc-card-val">Documented DSR procedure with SLA tracking. Formal intake form. All requests logged with dates and resolution. DPO-approved process. Monthly DSR report.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Owner / deadline</div><div class="cc-card-val">DPO · Intake form + SLA tracker by 01 Jul · DPO sign-off by 01 Aug</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Evidence required</div><div class="cc-card-val">DSR intake form · Request log with timestamps · DPO-signed procedure · Monthly compliance report showing ≤30d GDPR SLA</div></div>
+        </div>
+        <div class="steps-title">Key uplift actions</div>
+        <div class="step-list">
+          <div class="step-item"><div class="step-num" style="background:rgba(234,179,8,.15);color:#633806">1</div><div class="step-text">Build DSR intake form (web form or ServiceNow ticket type) — captures request type, data subject identity, date received</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(234,179,8,.15);color:#633806">2</div><div class="step-text">Configure 30-day SLA alert — automated reminder to DPO at 20 days if request unresolved</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(234,179,8,.15);color:#633806">3</div><div class="step-text">DPO to review and sign off the procedure document — include erasure, portability, access, and rectification request types</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(234,179,8,.15);color:#633806">4</div><div class="step-text">Produce monthly DSR compliance report showing request volume, types, and SLA compliance rate</div></div>
+        </div>
+        <!-- Framework Mapping -->
+        <div class="fw-row"><span class="fw-label">Framework mapping:</span><span class="fw-pill fw-gdpr">GDPR Art. 15–22</span><span class="fw-pill fw-hipaa">HIPAA § 164.524</span></div>
+        <!-- Risk Reduction -->
+        <div class="rr-bar-wrap"><div class="rr-header"><span class="rr-label">Risk reduction impact</span><span class="rr-pct" style="color:#facc15">48%</span></div><div class="rr-track"><div class="rr-fill" style="width:48%;background:#facc15"></div></div><div class="rr-note">Prevents regulatory enforcement action from missed GDPR response deadlines; formalised intake eliminates ad-hoc handling risk</div></div>
+        <!-- Progress Tracking -->
+        <div class="pt-wrap"><div class="pt-header"><span class="pt-title">Progress · CTRL-0047</span><span class="pt-status pt-status-ns">Not Started</span></div><div class="pt-steps"><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div></div><div class="pt-meta"><span>Owner: DPO</span><span>Due: 01 Aug 2026</span></div></div>
+        <div class="cc-chips"><span class="chip ch-y">L2 → L3 by 01 Aug</span><span class="chip ch-b">Owner: DPO</span><span class="chip ch-gr">GDPR · HIPAA</span><div class="cc-chips-spacer"></div><button class="sbtn" onclick="sendPrompt('Create a GDPR data subject rights procedure covering access, erasure, portability, and rectification requests with 30-day SLA tracking and DPO escalation process')">DSR procedure ↗</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 3 -->
+<div class="sl">phase 3 — 121–180 days (02 Aug – 30 Sep 2026) · strategic &amp; structural — 3 controls</div>
+<div class="ph-wrap">
+  <div class="ph-hd" style="background:rgba(55,138,221,.07);border-color:rgba(55,138,221,.25)">
+    <div class="ph-badge" style="background:rgba(55,138,221,.18);color:#0C447C">P3</div>
+    <div class="ph-title" style="color:#0C447C">Strategic &amp; structural improvements — 3 controls, 60 days</div>
+    <div class="ph-stats">
+      <span class="ph-stat" style="background:rgba(55,138,221,.1);color:#0C447C">3 controls</span>
+      <span class="ph-stat" style="background:rgba(55,138,221,.1);color:#0C447C">~30 person-days</span>
+      <span class="ph-stat" style="background:rgba(55,138,221,.1);color:#0C447C">Due 30 Sep</span>
+    </div>
+  </div>
+  <div class="ctrl-list">
+    <div class="cc" id="cc-p3-1">
+      <div class="cc-hd" onclick="tog('cc-p3-1')">
+        <div class="cc-rank">1</div><div class="cc-id">CTRL-0015</div><div class="cc-name">Annual penetration test</div>
+        <div class="cc-from-to"><span class="mat-pill-sm" style="background:rgba(249,115,22,.12);color:#854F0B"><span style="width:6px;height:6px;border-radius:50%;background:#fb923c;display:inline-block"></span>L2</span><span style="font-size:11px;color:var(--color-text-tertiary)">→</span><span class="mat-pill-sm" style="background:rgba(234,179,8,.12);color:#633806"><span style="width:6px;height:6px;border-radius:50%;background:#facc15;display:inline-block"></span>L3</span></div>
+        <div class="cc-risk" style="color:#fb923c">14<span style="font-size:9px;color:var(--color-text-tertiary)">/25</span></div>
+        <span class="cc-effort" style="background:rgba(239,68,68,.1);color:#A32D2D">High</span><span class="cc-arrow-icon">›</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-grid">
+          <div class="cc-card"><div class="cc-card-lbl">Gap at L2</div><div class="cc-card-val">Last pentest was Nov 2025. Findings not fully remediated. 2026 test not yet scheduled. Scope documentation inconsistent year-on-year.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">What L3 requires</div><div class="cc-card-val">Annual test conducted on schedule. All critical/high findings remediated within 60 days. Scope formally documented. Vendor selection process defined. Results stored in evidence vault.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Owner / deadline</div><div class="cc-card-val">M. Tran · Scope doc + vendor selection by 01 Aug · Test executed by 30 Sep</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Evidence required</div><div class="cc-card-val">Signed scope of work · 2026 pentest report · Remediation tracker for all findings · Signed remediation confirmation</div></div>
+        </div>
+        <div class="steps-title">Key uplift actions</div>
+        <div class="step-list">
+          <div class="step-item"><div class="step-num" style="background:rgba(55,138,221,.15);color:#0C447C">1</div><div class="step-text">Remediate all open findings from Nov 2025 pentest report — document closure evidence for each</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(55,138,221,.15);color:#0C447C">2</div><div class="step-text">Document 2026 pentest scope: application layer, infrastructure, cloud config, and social engineering</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(55,138,221,.15);color:#0C447C">3</div><div class="step-text">Issue RFQ to at least 2 qualified external firms — select and contract by 01 Aug</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(55,138,221,.15);color:#0C447C">4</div><div class="step-text">Execute test in September — upload report and remediation tracker to GovEx evidence vault</div></div>
+        </div>
+        <!-- Framework Mapping -->
+        <div class="fw-row"><span class="fw-label">Framework mapping:</span><span class="fw-pill fw-soc2">SOC2 CC4.1</span><span class="fw-pill fw-pci">PCI DSS 11.4</span><span class="fw-pill fw-iso">ISO 27001 A.8.8</span></div>
+        <!-- Risk Reduction -->
+        <div class="rr-bar-wrap"><div class="rr-header"><span class="rr-label">Risk reduction impact</span><span class="rr-pct" style="color:#fb923c">56%</span></div><div class="rr-track"><div class="rr-fill" style="width:56%;background:#fb923c"></div></div><div class="rr-note">Identifies exploitable vulnerabilities before attackers do; critical findings remediated within 60 days prevent high-severity breaches</div></div>
+        <!-- Progress Tracking -->
+        <div class="pt-wrap"><div class="pt-header"><span class="pt-title">Progress · CTRL-0015</span><span class="pt-status pt-status-ns">Not Started</span></div><div class="pt-steps"><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div></div><div class="pt-meta"><span>Owner: M. Tran</span><span>Due: 30 Sep 2026</span></div></div>
+        <div class="cc-chips"><span class="chip ch-b">L2 → L3 by 30 Sep</span><span class="chip ch-b">Owner: M. Tran</span><span class="chip ch-gr">SOC2 · PCI · ISO</span><div class="cc-chips-spacer"></div><button class="sbtn" onclick="sendPrompt('Write a penetration test scope of work covering web application, infrastructure, cloud configuration, and social engineering for a SaaS company in AWS')">Draft pentest scope ↗</button></div>
+      </div>
+    </div>
+    <div class="cc" id="cc-p3-2">
+      <div class="cc-hd" onclick="tog('cc-p3-2')">
+        <div class="cc-rank">2</div><div class="cc-id">CTRL-0042</div><div class="cc-name">Zero-trust — device posture &amp; VPN retirement</div>
+        <div class="cc-from-to"><span class="mat-pill-sm" style="background:rgba(249,115,22,.12);color:#854F0B"><span style="width:6px;height:6px;border-radius:50%;background:#fb923c;display:inline-block"></span>L2</span><span style="font-size:11px;color:var(--color-text-tertiary)">→</span><span class="mat-pill-sm" style="background:rgba(234,179,8,.12);color:#633806"><span style="width:6px;height:6px;border-radius:50%;background:#facc15;display:inline-block"></span>L3</span></div>
+        <div class="cc-risk" style="color:#facc15">10<span style="font-size:9px;color:var(--color-text-tertiary)">/25</span></div>
+        <span class="cc-effort" style="background:rgba(239,68,68,.1);color:#A32D2D">High</span><span class="cc-arrow-icon">›</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-grid">
+          <div class="cc-card"><div class="cc-card-lbl">Gap at L2</div><div class="cc-card-val">ZTNA deployed for some apps only. Device posture checks not enforced. VPN still in use for a subset of services. No retirement date committed.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">What L3 requires</div><div class="cc-card-val">Device posture enforced for all internal app access. VPN retirement date committed and communicated. ZTNA coverage report showing 100% of apps protected.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Owner / deadline</div><div class="cc-card-val">M. Tran · Device posture live by 01 Sep · VPN retirement plan finalised by 30 Sep</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Evidence required</div><div class="cc-card-val">Device posture policy config · Cloudflare Access coverage report (100%) · VPN retirement plan with committed date</div></div>
+        </div>
+        <div class="steps-title">Key uplift actions</div>
+        <div class="step-list">
+          <div class="step-item"><div class="step-num" style="background:rgba(55,138,221,.15);color:#0C447C">1</div><div class="step-text">Enable Cloudflare WARP device posture checks — require managed device, OS version, and CrowdStrike agent for all apps</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(55,138,221,.15);color:#0C447C">2</div><div class="step-text">Migrate remaining VPN-only services to Cloudflare Access or equivalent identity-aware proxy</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(55,138,221,.15);color:#0C447C">3</div><div class="step-text">Publish VPN retirement plan — communicate target date to all staff and complete by Q4 2026</div></div>
+        </div>
+        <!-- Framework Mapping -->
+        <div class="fw-row"><span class="fw-label">Framework mapping:</span><span class="fw-pill fw-nist">NIST CSF PR.AA-05</span><span class="fw-pill fw-iso">ISO 27001 A.8.20</span></div>
+        <!-- Risk Reduction -->
+        <div class="rr-bar-wrap"><div class="rr-header"><span class="rr-label">Risk reduction impact</span><span class="rr-pct" style="color:#facc15">40%</span></div><div class="rr-track"><div class="rr-fill" style="width:40%;background:#facc15"></div></div><div class="rr-note">Enforces device health checks at access time; unmanaged or compromised endpoints cannot reach internal apps</div></div>
+        <!-- Progress Tracking -->
+        <div class="pt-wrap"><div class="pt-header"><span class="pt-title">Progress · CTRL-0042</span><span class="pt-status pt-status-ns">Not Started</span></div><div class="pt-steps"><div class="pt-step"></div><div class="pt-step"></div><div class="pt-step"></div></div><div class="pt-meta"><span>Owner: M. Tran</span><span>Due: 30 Sep 2026</span></div></div>
+        <div class="cc-chips"><span class="chip ch-b">L2 → L3 by 30 Sep</span><span class="chip ch-b">Owner: M. Tran</span><span class="chip ch-gr">NIST · ISO</span><div class="cc-chips-spacer"></div></div>
+      </div>
+    </div>
+    <div class="cc" id="cc-p3-3">
+      <div class="cc-hd" onclick="tog('cc-p3-3')">
+        <div class="cc-rank">3</div><div class="cc-id">CTRL-0043</div><div class="cc-name">Security awareness — completion to 90%</div>
+        <div class="cc-from-to"><span class="mat-pill-sm" style="background:rgba(249,115,22,.12);color:#854F0B"><span style="width:6px;height:6px;border-radius:50%;background:#fb923c;display:inline-block"></span>L2</span><span style="font-size:11px;color:var(--color-text-tertiary)">→</span><span class="mat-pill-sm" style="background:rgba(234,179,8,.12);color:#633806"><span style="width:6px;height:6px;border-radius:50%;background:#facc15;display:inline-block"></span>L3</span></div>
+        <div class="cc-risk" style="color:#facc15">10<span style="font-size:9px;color:var(--color-text-tertiary)">/25</span></div>
+        <span class="cc-effort" style="background:rgba(34,197,94,.1);color:#27500A">Low</span><span class="cc-arrow-icon">›</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-grid">
+          <div class="cc-card"><div class="cc-card-lbl">Gap at L2</div><div class="cc-card-val">Training programme exists in KnowBe4 but completion is 61% — well below the 90% target. No manager escalation process. Phishing simulation results not tracked against role-based benchmarks.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">What L3 requires</div><div class="cc-card-val">≥90% training completion consistently. Quarterly phishing simulations with results tracked. Role-based training tracks defined. Manager accountability enforced. Annual programme reviewed.</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Owner / deadline</div><div class="cc-card-val">HR + L. Park · 90% completion by 30 Apr · Q2 phishing results by 30 Jun · Role tracks by 30 Sep</div></div>
+          <div class="cc-card"><div class="cc-card-lbl">Evidence required</div><div class="cc-card-val">KnowBe4 completion report ≥90% · Phishing simulation results Q1+Q2 · Role-based training track definitions · Annual programme review doc</div></div>
+        </div>
+        <div class="steps-title">Key uplift actions</div>
+        <div class="step-list">
+          <div class="step-item"><div class="step-num" style="background:rgba(55,138,221,.15);color:#0C447C">1</div><div class="step-text">Drive completion to 90% by 30 Apr — manager escalations for non-completers issued immediately</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(55,138,221,.15);color:#0C447C">2</div><div class="step-text">Run Q2 phishing simulation (15 Apr) — track click rate by department and compare to Q1 baseline</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(55,138,221,.15);color:#0C447C">3</div><div class="step-text">Define role-based training tracks — engineers get secure coding modules, finance gets fraud awareness, all-staff gets phishing/social engineering</div></div>
+          <div class="step-item"><div class="step-num" style="background:rgba(55,138,221,.15);color:#0C447C">4</div><div class="step-text">Produce annual programme review by 30 Sep — CISO and HR sign off on effectiveness and coverage for next cycle</div></div>
+        </div>
+        <!-- Framework Mapping -->
+        <div class="fw-row"><span class="fw-label">Framework mapping:</span><span class="fw-pill fw-soc2">SOC2 CC1.4</span><span class="fw-pill fw-hipaa">HIPAA § 164.308(a)(5)</span><span class="fw-pill fw-iso">ISO 27001 A.6.3</span></div>
+        <!-- Risk Reduction -->
+        <div class="rr-bar-wrap"><div class="rr-header"><span class="rr-label">Risk reduction impact</span><span class="rr-pct" style="color:#facc15">40%</span></div><div class="rr-track"><div class="rr-fill" style="width:40%;background:#facc15"></div></div><div class="rr-note">Human error remains the #1 breach cause; raising completion from 61% to 90% measurably reduces phishing click rates</div></div>
+        <!-- Progress Tracking -->
+        <div class="pt-wrap"><div class="pt-header"><span class="pt-title">Progress · CTRL-0043</span><span class="pt-status pt-status-ip">In Progress</span></div><div class="pt-steps"><div class="pt-step done"></div><div class="pt-step active"></div><div class="pt-step"></div><div class="pt-step"></div></div><div class="pt-meta"><span>Owner: HR + L. Park</span><span>Due: 30 Sep 2026</span></div></div>
+        <div class="cc-chips"><span class="chip ch-b">L2 → L3 by 30 Sep</span><span class="chip ch-b">Owner: HR + L. Park</span><span class="chip ch-gr">SOC2 · HIPAA · ISO</span><div class="cc-chips-spacer"></div><button class="sbtn" onclick="sendPrompt('Design a role-based security awareness training programme with separate tracks for engineers, finance, HR, and general staff, including module content and quarterly phishing simulation schedule')">Training programme ↗</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-btns">
+  <button class="sbtn" onclick="sendPrompt('Create a project plan with weekly milestones for the Sprint 0 and Phase 1 maturity uplift controls, with owner assignments and evidence deliverables')">Sprint 0 + Phase 1 project plan ↗</button>
+  <button class="sbtn" onclick="sendPrompt('What budget and headcount investment is typically required to uplift 14 controls from L1/L2 to L3 maturity in a mid-size SaaS company?')">Budget estimate ↗</button>
+  <button class="sbtn" onclick="sendPrompt('Generate a board presentation slide deck outline for the Q2 maturity improvement programme, including current state, target state, investment required, and risk reduction')">Board deck outline ↗</button>
+  <button class="sbtn" onclick="sendPrompt('Which of the 14 L1/L2 controls will have the greatest impact on our composite security score and audit readiness if uplifted first?')">Prioritisation analysis ↗</button>
+</div>
+</div>
+
+<script>
+function tog(id){
+  var el=document.getElementById(id);
+  if(!el)return;
+  el.classList.toggle('open');
+}
+</script>
